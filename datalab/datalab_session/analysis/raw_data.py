@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from datalab.datalab_session.exceptions import ClientAlertException
 from datalab.datalab_session.utils.file_utils import get_hdu
 from datalab.datalab_session.utils.filecache import FileCache
+from datalab.datalab_session.analysis.midtones_stretch import measure_midtones
 from fits2image.scaling import calc_zscale_min_max
 import cv2
 # TODO: This analysis endpoint assumes the image to be of 16 bitdepth. We should make this agnositc to bit depth in the future
@@ -28,6 +29,9 @@ def raw_data(input: dict, user: User):
     
     sci_hdu = get_hdu(file_path, 'SCI')
     image_data = sci_hdu.data
+
+    # Measure the midtones statistics now, since subsequent tasks will modify the image in place
+    midtones = measure_midtones(image_data)
 
     # Compute the fits2image autoscale params to send with the image
     samples = extract_samples_in_place(image_data, sci_hdu.header.get('NAXIS1'), sci_hdu.header.get('NAXIS2'))
@@ -107,5 +111,6 @@ def raw_data(input: dict, user: User):
             'bins': bin_middles,
             'zmin': round(median),
             'zmax': round(zmax),
-            'bitdepth': bitpix
+            'bitdepth': bitpix,
+            'midtones': midtones,
         }
