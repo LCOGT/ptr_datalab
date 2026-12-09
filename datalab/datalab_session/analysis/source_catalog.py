@@ -70,8 +70,8 @@ def source_catalog(input: dict, user: User):
   # scale the x_points and y_points from the fits pixel coords to the jpg coords
   # Shape comes from the SCI header: touching sci_hdu.data would decompress the whole image
   fits_height, fits_width = get_fits_dimensions(file_path)
-  x_points, y_points = scale_points(fits_height, fits_width, input['width'], input['height'], x_points=x_points, y_points=y_points)
-  x, y = scale_points(fits_height, fits_width, input['width'], input['height'], x_points=x, y_points=y)
+  x_points, y_points = scale_points(fits_height, fits_width, input['height'], input['width'], x_points=x_points, y_points=y_points)
+  x, y = scale_points(fits_height, fits_width, input['height'], input['width'], x_points=x, y_points=y)
 
   # create the list of source catalog objects
   source_catalog_data = []
