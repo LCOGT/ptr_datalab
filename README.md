@@ -3,7 +3,7 @@
 This application is the backend server for the PhotonRanch Datalab. It is a django application with a REST API for communicating with the Datalab UI.
 
 ## Prerequisites
--   [Python v3.10 - v3.12](https://www.python.org/downloads/)
+-   [Python v3.11 - v3.12](https://www.python.org/downloads/)
 -   [Poetry](https://python-poetry.org/docs/)
 -   [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/)
 -   [AWS Cli](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html#getting-started-install-instructions)
