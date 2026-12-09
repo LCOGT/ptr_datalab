@@ -76,6 +76,26 @@ class TestAnalysis(TestCase):
         self.assertAlmostEqual(output[0]['mag'], expected_mag)
         self.assertAlmostEqual(output[0]['magerr'], expected_magerr)
 
+    @mock.patch('datalab.datalab_session.analysis.source_catalog.FileCache')
+    def test_source_catalog_non_square_output(self, mock_file_cache):
+        mock_file_cache.return_value.get_fits.return_value = self.analysis_fits_1_path
+
+        # The fits is 100x100, so a 200 wide by 100 high output doubles x and leaves y alone
+        output = source_catalog.source_catalog({
+            'basename': 'fits_1',
+            'height': 100,
+            'width': 200,
+            'source': 'archive'
+            }, None)
+
+        self.assertEqual(len(output), len(self.test_source_catalog_data))
+
+        for result, expected in zip(output, self.test_source_catalog_data):
+            self.assertAlmostEqual(result['x_win'], expected['x_win'] * 2)
+            self.assertAlmostEqual(result['y_win'], expected['y_win'])
+            self.assertAlmostEqual(result['x'], expected['x'] * 2)
+            self.assertAlmostEqual(result['y'], expected['y'])
+
     @staticmethod
     def write_catalog_without_radec(path, ra, dec, celestial_wcs=True):
         """ Writes a fits whose CAT HDU has no ra/dec columns, so source_catalog has to derive
